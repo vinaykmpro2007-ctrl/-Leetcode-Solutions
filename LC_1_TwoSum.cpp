@@ -2,14 +2,18 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-class Solution {
+class Solution
+{
 public:
-    vector<int> twoSum(vector<int>& nums, int target) {
-        unordered_map<int, int> seen;   // value -> index
+    vector<int> twoSum(vector<int> &nums, int target)
+    {
+        unordered_map<int, int> seen; // value -> index
 
-        for (int i = 0; i < (int)nums.size(); i++) {
+        for (int i = 0; i < (int)nums.size(); i++)
+        {
             int need = target - nums[i];
-            if (seen.count(need)) {
+            if (seen.count(need))
+            {
                 return {seen[need], i};
             }
             seen[nums[i]] = i;
@@ -19,14 +23,16 @@ public:
     }
 };
 
-int main() {
+int main()
+{
     int n, target;
     cout << "Enter size of array: ";
     cin >> n;
 
     vector<int> nums(n);
     cout << "Enter " << n << " elements: ";
-    for (int i = 0; i < n; i++) cin >> nums[i];
+    for (int i = 0; i < n; i++)
+        cin >> nums[i];
 
     cout << "Enter target: ";
     cin >> target;
@@ -34,9 +40,12 @@ int main() {
     Solution sol;
     vector<int> ans = sol.twoSum(nums, target);
 
-    if (ans.empty()) {
+    if (ans.empty())
+    {
         cout << "No pair found\n";
-    } else {
+    }
+    else
+    {
         cout << "Indices: " << ans[0] << " " << ans[1] << "\n";
     }
     return 0;

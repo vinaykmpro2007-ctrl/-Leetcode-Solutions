@@ -2,7 +2,7 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-
+// Tc=O(n) SC=O(1)
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {

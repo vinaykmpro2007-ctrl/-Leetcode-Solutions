@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-
+// Tc=O(n) SC=O(n)(for returning answer)
 class Solution {
 public:
     vector<int> rearrangeArray(vector<int>& nums) {

@@ -1,6 +1,6 @@
 #include<bits/stdc++.h>
 using namespace std;
-
+// Tc=O(3n) SC=O(1)
 class Solution {
 public:
     void nextPermutation(vector<int>& nums) {

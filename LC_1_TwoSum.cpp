@@ -1,7 +1,7 @@
 // Two Sum - hashing solution, O(n) time, O(n) space
 #include <bits/stdc++.h>
 using namespace std;
-
+// Tc=O(n) SC=O(1)
 class Solution
 {
 public:

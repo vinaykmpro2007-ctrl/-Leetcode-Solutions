@@ -3,7 +3,7 @@
 #include <vector>
 #include <algorithm>
 using namespace std;
-
+// Tc=O(n) SC=O(1)
 class Solution {
 public:
     void moveZeroes(vector<int>& nums) {

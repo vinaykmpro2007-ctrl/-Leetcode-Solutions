@@ -2,7 +2,7 @@
 #include <vector>
 #include <unordered_map>
 using namespace std;
-
+// TC=O(N*logn) SC=O(n)
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {

@@ -2,7 +2,8 @@
 #include <vector>
 #include <algorithm>
 using namespace std;
-
+// TC=O(n^2 +nlogn)~O(n^2)
+//SC=O(n^2)    { to return}
 class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums) {

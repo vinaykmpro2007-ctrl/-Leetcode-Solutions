@@ -2,38 +2,34 @@
 #include <vector>
 #include <algorithm>
 using namespace std;
-// TC=O(n^2)
-// SC=O(n^2) {to reeturn}
-
+// SC=O(n^2) 
+// TC=O(n^2){to return answer}
 class Solution {
 public:
-    vector<vector<int>> threeSum(vector<int>& nums,int target) {
+    vector<vector<int>> fourSum(vector<int>& nums, int target) {
         sort(nums.begin(), nums.end());
         vector<vector<int>> ans;
         int n = nums.size();
 
         for (int i = 0; i < n; i++) {
-            // skip duplicate first elements
             if (i > 0 && nums[i] == nums[i - 1]) continue;
 
-            int j = i + 1;
-            int k = n - 1;
+            for (int j = i + 1; j < n; j++) {
+                if (j > i + 1 && nums[j] == nums[j - 1]) continue;
 
-            while (j < k) {
-                int sum = nums[i] + nums[j] + nums[k];
+                int k = j + 1, l = n - 1;
+                while (k < l) {
+                    long long sum = (long long)nums[i] + nums[j] + nums[k] + nums[l];
 
-                if (sum < target) {
-                    j++;
-                } else if (sum > target) {
-                    k--;
-                } else {
-                    ans.push_back({nums[i], nums[j], nums[k]});
-                    j++;
-                    k--;
-
-                    // skip duplicate second and third elements
-                    while (j < k && nums[j] == nums[j - 1]) j++;
-                    while (j < k && nums[k] == nums[k + 1]) k--;
+                    if (sum < target) k++;
+                    else if (sum > target) l--;
+                    else {
+                        ans.push_back({nums[i], nums[j], nums[k], nums[l]});
+                        k++;
+                        l--;
+                        while (k < l && nums[k] == nums[k - 1]) k++;
+                        while (k < l && nums[l] == nums[l + 1]) l--;
+                    }
                 }
             }
         }
@@ -42,29 +38,28 @@ public:
 };
 
 int main() {
-    int n,target;
+    int n, target;
+
     cout << "Enter the number of elements: ";
     cin >> n;
 
     vector<int> nums(n);
     cout << "Enter the elements: ";
-    for (int i = 0; i < n; i++) {
-        cin >> nums[i];
-    }
-    cout<<"Enter the target:";
-    cin>>target;
+    for (int i = 0; i < n; i++) cin >> nums[i];
+
+    cout << "Enter the target: ";
+    cin >> target;
 
     Solution obj;
-    vector<vector<int>> result = obj.threeSum(nums,target);
+    vector<vector<int>> res = obj.fourSum(nums, target);
 
-    if (result.empty()) {
-        cout << "No triplets found" << endl;
+    if (res.empty()) {
+        cout << "No quadruplets found" << endl;
     } else {
-        cout << "Triplets with sum 0:" << endl;
-        for (const auto& t : result) {
-            cout << "[" << t[0] << ", " << t[1] << ", " << t[2] << "]" << endl;
+        cout << "Quadruplets:" << endl;
+        for (const auto& q : res) {
+            cout << "[" << q[0] << ", " << q[1] << ", " << q[2] << ", " << q[3] << "]" << endl;
         }
     }
-
     return 0;
 }

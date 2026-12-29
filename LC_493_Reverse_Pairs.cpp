@@ -1,6 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
-
+// TC=O(nlogn)
+// SC=O(1)
 class Solution {
 public:
     int reversePairs(vector<int>& nums) {
